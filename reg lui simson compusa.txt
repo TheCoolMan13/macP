@@ -1,0 +1,27 @@
+function I = simpson_compus(f, a, b, m)
+% SIMPSON_COMPUS Aproximează integrala folosind regula Simpson compusă (cu 2m subintervale)
+    h = (b - a) / (2 * m);
+    x = a:h:b;
+    y = f(x);
+    % Formula din algoritm (atenție la indecșii din MATLAB care încep de la 1)
+    % Suma termenilor impari (4*) și a termenilor pari (2*)
+    suma_impari = sum(y(2:2:end-1)); 
+    suma_pari = sum(y(3:2:end-2));
+    I = (h / 3) * (y(1) + y(end) + 4 * suma_impari + 2 * suma_pari);
+end
+
+comenzi:
+
+format long;
+disp('--- Problema 6 ---');
+
+% Folosim f1 și f2 definite anterior
+s1_16 = simpson_compus(f1, 0, 4, 16);
+s1_32 = simpson_compus(f1, 0, 4, 32);
+fprintf('Integrala 1 (m=16): Eroare = %e\n', s1_16 - exact1);
+fprintf('Integrala 1 (m=32): Eroare = %e\n', s1_32 - exact1);
+
+s2_16 = simpson_compus(f2, 0, pi, 16);
+s2_32 = simpson_compus(f2, 0, pi, 32);
+fprintf('Integrala 2 (m=16): Eroare = %e\n', s2_16 - exact2);
+fprintf('Integrala 2 (m=32): Eroare = %e\n', s2_32 - exact2);

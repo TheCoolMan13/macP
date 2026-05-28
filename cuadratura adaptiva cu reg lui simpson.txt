@@ -1,0 +1,55 @@
+function int = adapquad_simpson(f, a0, b0, tol0)
+% ADAPQUAD_SIMPSON Cuadratura adaptivă cu Simpson
+    int = 0;
+    n = 1;
+    a(1) = a0;
+    b(1) = b0;
+    tol(1) = tol0;
+    app(1) = simpson_simplu(f, a(1), b(1));
+    
+    while n > 0
+        c = (a(n) + b(n)) / 2;
+        oldapp = app(n);
+        app(n) = simpson_simplu(f, a(n), c);
+        app(n+1) = simpson_simplu(f, c, b(n));
+        
+        % Criteriul de oprire conform laboratorului
+        criteriu = 10 * tol(n) * ((b(n) - a(n)) / (b0 - a0));
+        
+        if abs(oldapp - (app(n) + app(n+1))) < criteriu
+            int = int + app(n) + app(n+1);
+            n = n - 1;
+        else
+            b(n+1) = b(n);
+            b(n) = c;
+            a(n+1) = c;
+            tol(n) = tol(n) / 2;
+            tol(n+1) = tol(n);
+            n = n + 1;
+        end
+    end
+end
+
+% Funcție ajutătoare pentru regula lui Simpson pe 1 interval
+function S = simpson_simplu(f, a, b)
+    c = (a + b) / 2;
+    S = ((b - a) / 6) * (f(a) + 4 * f(c) + f(b));
+end
+
+comenzi:
+
+format long;
+
+tol = 0.5 * 10^(-8);
+
+% Integrala 1
+f9_1 = @(x) x ./ sqrt(x.^4 + 1);
+exact9_1 = integral(f9_1, 0, 1);
+as1 = adapquad_simpson(f9_1, 0, 1, tol);
+fprintf('Integrala 1: Eroare = %e\n', as1 - exact9_1);
+
+% Integrala 2
+f9_2 = @(x) 1 ./ sqrt(x.^2 + 4);
+exact9_2 = integral(f9_2, 0, 2*sqrt(3));
+as2 = adapquad_simpson(f9_2, 0, 2*sqrt(3), tol);
+fprintf('Integrala 2: Eroare = %e\n', as2 - exact9_2);

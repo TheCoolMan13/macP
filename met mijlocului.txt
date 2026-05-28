@@ -1,0 +1,38 @@
+function [t, w] = metoda_mijlocului(f, inter, y0, n)
+    h = (inter(2) - inter(1)) / n;
+    t = zeros(n+1, 1);
+    w = zeros(n+1, length(y0));
+    
+    t(1) = inter(1);
+    w(1, :) = y0;
+    
+    for i = 1:n
+        t(i+1) = t(i) + h;
+        k1 = f(t(i), w(i,:));
+        k2 = f(t(i) + h/2, w(i,:) + (h/2) * k1);
+        w(i+1, :) = w(i,:) + h * k2;
+    end
+end
+
+comenzi:
+
+format long;
+inter = [0 1]; y0 = 1; n = 10;
+
+% Ecuația 1
+f1 = @(t,y) 1 ./ (y.^2);
+sol1 = @(t) (3*t + 1).^(1/3);
+[t1, w1] = metoda_mijlocului(f1, inter, y0, n);
+disp('Ecuația 1 (t, aprox, eroare):'); disp([t1, w1, w1 - sol1(t1)]);
+
+% Ecuația 2
+f2 = @(t,y) 2*(t+1).*y;
+sol2 = @(t) exp(t.^2 + 2*t);
+[t2, w2] = metoda_mijlocului(f2, inter, y0, n);
+disp('Ecuația 2 (t, aprox, eroare):'); disp([t2, w2, w2 - sol2(t2)]);
+
+% Ecuația 3
+f3 = @(t,y) (t.^3) ./ (y.^2);
+sol3 = @(t) (0.75*t.^4 + 1).^(1/3);
+[t3, w3] = metoda_mijlocului(f3, inter, y0, n);
+disp('Ecuația 3 (t, aprox, eroare):'); disp([t3, w3, w3 - sol3(t3)]);

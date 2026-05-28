@@ -1,0 +1,33 @@
+function df = diferente_inainte(f, x, h)
+df = (f(x + h) - f(x)) ./ h;
+end
+
+% DIFERENTE_INAINTE Aproximează derivata f'(x)
+% f - funcția de derivat (function handle)
+% x - punctul în care calculăm derivata
+% h - pasul (poate fi un număr sau un vector)
+
+% Aplicăm formula cu diferențe înainte cu două puncte
+
+comenzi:
+% 1. Setăm formatul lung pentru afișarea tuturor zecimalelor
+format long;
+
+% 2. Definim funcția și punctul x
+f = @(x) sin(x) - cos(x);
+x = 0;
+
+% 3. Generăm vectorul h (de la 10^-12 crescător la 10^-1)
+k = 12:-1:1;
+h = 10.^(-k);
+
+% 4. APELĂM FUNCȚIA CREATĂ DE NOI
+derivata_aprox = diferente_inainte(f, x, h);
+
+% 5. Calculăm eroarea față de valoarea exactă (care este 1)
+derivata_exacta = 1;
+erori = derivata_aprox - derivata_exacta;
+
+% 6. Formatăm și afișăm matricea exact ca în documentul PDF
+matrice_erori = reshape(erori, 3, 4)';
+disp(matrice_erori);

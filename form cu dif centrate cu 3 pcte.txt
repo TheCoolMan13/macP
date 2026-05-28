@@ -1,0 +1,38 @@
+function df = diferente_centrate(f, x, h)
+% DIFERENTE_CENTRATE Aproximează derivata f'(x)
+% f - funcția de derivat (function handle)
+% x - punctul în care calculăm derivata
+% h - pasul (poate fi un număr sau un vector)
+
+% Aplicăm formula cu diferențe centrate cu trei puncte
+df = (f(x + h) - f(x - h)) ./ (2 * h);
+
+end
+
+comenzi:
+
+% 1. Setăm formatul lung pentru vizualizarea corectă a zecimalelor
+format long;
+
+% 2. Definim funcția dată și punctul în care evaluăm derivata
+f = @(x) sin(x) - cos(x);
+x = 0;
+
+% 3. Generăm vectorul h (de la 10^-12 la 10^-1)
+k = 12:-1:1;
+h = 10.^(-k);
+
+% 4. APELĂM NOUA FUNCȚIE
+derivata_aprox = diferente_centrate(f, x, h);
+
+% 5. Calculăm valoarea exactă a derivatei f'(x) = cos(x) + sin(x).
+% Pentru x = 0, derivata este 1.
+derivata_exacta = 1;
+
+% 6. Calculăm vectorul erorilor
+erori = derivata_aprox - derivata_exacta;
+
+% 7. Formatăm și afișăm rezultatul într-o matrice 4x3 (pentru claritate)
+matrice_erori = reshape(erori, 3, 4)';
+disp('Erorile pentru formula diferențelor centrate (h = 10^-12 ... 10^-1):');
+disp(matrice_erori);

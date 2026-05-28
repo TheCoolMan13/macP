@@ -1,0 +1,41 @@
+function [xmin, iters] = gradienti_conjugati(f, f_grad, x0, tol, max_iter)
+    x = x0;
+    r = -f_grad(x); % r0 = -grad f
+    d = r;          % d0 = r0
+    
+    for iters = 1:max_iter
+        if norm(r) < tol
+            break;
+        end
+        
+        % Minimizăm f(x + alpha * d)
+        f_line = @(alpha) f(x + alpha * d);
+        alpha_opt = fminbnd(f_line, 0, 1);
+        
+        % Actualizăm poziția
+        x = x + alpha_opt * d;
+        
+        % Calculăm noul reziduu (gradientul negativ la noua poziție)
+        r_new = -f_grad(x);
+        
+        % Calculăm beta (Fletcher-Reeves)
+        beta = (r_new' * r_new) / (r' * r);
+        
+        % Actualizăm direcția conjugată
+        d = r_new + beta * d;
+        
+        % Actualizăm r pentru următoarea iterație
+        r = r_new;
+    end
+    xmin = x;
+end
+
+
+
+[xmin_cg_A, iters_cg_A] = gradienti_conjugati(f4, grad4, x0_A, 1e-5, 1000);
+[xmin_cg_B, iters_cg_B] = gradienti_conjugati(f4, grad4, x0_B, 1e-5, 1000);
+
+disp('Primul minim găsit:');
+disp(xmin_cg_A);
+disp('Al doilea minim găsit:');
+disp(xmin_cg_B);

@@ -1,0 +1,43 @@
+function [xmin, iters] = newton_opt(f_grad, f_hess, x0, tol, max_iter)
+% NEWTON_OPT Găsește minimul unei funcții folosind Metoda lui Newton
+% f_grad - funcție care returnează gradientul (vector coloană)
+% f_hess - funcție care returnează matricea hessiană
+% x0 - punctul de pornire (vector coloană)
+    
+    x = x0;
+    for iters = 1:max_iter
+        grad = f_grad(x);
+        hess = f_hess(x);
+        
+        % Criteriu de oprire bazat pe norma gradientului
+        if norm(grad) < tol
+            break;
+        end
+        
+        % Pasul Newton: rezolvăm sistemul H * v = -grad
+        v = hess \ (-grad);
+        
+        % Actualizăm poziția
+        x = x + v;
+    end
+    xmin = x;
+end
+
+format long;
+
+% Definim funcția pentru ezsurf / fminsearch
+f3 = @(x) exp(-x(1)^2 * x(2)^2) + (x(1)-1)^2 + (x(2)-1)^2;
+f3_plot = @(x,y) exp(-x.^2 .* y.^2) + (x-1).^2 + (y-1).^2;
+
+% Reprezentarea grafică
+figure('Name', 'Problema 3');
+ezsurf(f3_plot, [-2 3 -2 3]);
+title('f(x,y) = e^{-x^2y^2} + (x-1)^2 + (y-1)^2');
+
+% Găsirea minimului folosind fminsearch (care este o metodă fără derivate, 
+% similară în scop cu Newton)
+x0 = [0.5; 0.5]; % Punct de pornire
+xmin_fmin = fminsearch(f3, x0);
+
+disp('Minimul găsit cu fminsearch pornind de la [0.5; 0.5]:');
+disp(xmin_fmin);

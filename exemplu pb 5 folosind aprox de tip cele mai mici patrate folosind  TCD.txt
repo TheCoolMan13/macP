@@ -1,0 +1,46 @@
+function xp = dctfilter(inter, x, m, n, p)
+% DCTFILTER Realizează aproximarea de tip cele mai mici pătrate folosind TCD
+    c = inter(1);
+    d = inter(2);
+    t = c + (d - c) * (0:n-1) / n;  % Punctele inițiale
+    tp = c + (d - c) * (0:p-1) / p; % Punctele interpolate
+    
+    % Aplicăm TCD (necesită Signal Processing Toolbox)
+    y = dct(x);
+    
+    % Filtrăm și adăugăm zerouri (zero-padding)
+    yp = zeros(p, 1);
+    yp(1:m) = y(1:m); % Păstrăm primele m componente
+    
+    % Aplicăm TCD inversă și scalăm
+    xp = idct(yp) * sqrt(p/n);
+    
+    % Desenăm graficul
+    plot(t, x, 'o', tp, xp, 'LineWidth', 1.5);
+end
+
+% Setăm datele de intrare pentru Problema 5
+x5 = [3, 5, -1, 3, 1, 3, -2, 4];
+
+% Parametri
+n = 8;
+p = 200;
+inter5 = [0, 8];
+
+% Creăm o fereastră nouă
+figure('Name', 'Problema 5 - Aproximări TCD', 'Position', [150, 150, 800, 600]);
+
+% Grafic pentru m = 4
+subplot(3, 1, 1);
+dctfilter(inter5, x5, 4, n, p);
+title('Aproximare TCD cu m = 4');
+
+% Grafic pentru m = 6
+subplot(3, 1, 2);
+dctfilter(inter5, x5, 6, n, p);
+title('Aproximare TCD cu m = 6');
+
+% Grafic pentru m = 8
+subplot(3, 1, 3);
+dctfilter(inter5, x5, 8, n, p);
+title('Aproximare TCD cu m = 8 (Interpolare exactă)');

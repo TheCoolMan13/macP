@@ -1,0 +1,38 @@
+Derivarea numerică
+
+
+
+În MATLAB Symbolic Toolbox există comenzi pentru calculul derivatei simbolice a unor funcţii
+specificate simbolic. Următoarele comenzi sunt ilustrative:
+>‌> syms x;
+>‌> f=sin(3*x);
+>‌> f1=diff(f)
+
+A treia derivată poate fi găsită la fel de uşor:
+>‌> f3=diff(f,3)
+
+Integrarea foloseşte comanda simbolică MATLAB int:
+>‌> syms x;
+>‌> f=sin(x);
+>‌> int(f)
+>‌> int(f,0,pi)
+
+Pentru funcţii mai complicate, comanda MATLAB simple poate fi utilizată pentru a simplifica
+expresiile lor, ca în codul de mai jos:
+>‌> syms x;
+>‌> f=sin(x)^7;
+>‌> int(f)
+>‌> simplify(int(f))
+
+Evident, pentru anumite funcţii, nu există o expresie pentru integrala nedefinită în termeni
+de funcţii elementare. Încercaţi să calculaţi integrala funcţiei f(x) = e^(sin x)
+şi veţi vedea cum
+MATLAB nu returnează un rezultat. În asemenea cazuri, nu există nicio altă alternativă pentru
+calculul integralei decât aceea a metodelor numerice, discutate în continuare.
+O funcţie definită folosind variabile simbolice (syms) poate fi transformată într-un function
+handle folosind funcţia matlabFunction:
+
+>‌> syms x;
+>‌> f=sin(x);
+>‌> df=matlabFunction(diff(f))
+>‌> pf=matlabFunction(int(f))

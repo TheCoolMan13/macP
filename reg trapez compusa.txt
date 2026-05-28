@@ -1,0 +1,30 @@
+function I = trapez_compus(f, a, b, m)
+% TRAPEZ_COMPUS Aproximează integrala folosind regula trapezului compusă
+    h = (b - a) / m;
+    x = a:h:b;
+    y = f(x);
+    % Formula: h/2 * [y_0 + y_m + 2*sum(y_i)]
+    I = (h / 2) * (y(1) + y(end) + 2 * sum(y(2:end-1)));
+end
+
+
+comenzi :
+
+format long;
+disp('--- Problema 5 ---');
+
+% Prima integrală
+f1 = @(x) x ./ sqrt(x.^2 + 9);
+exact1 = integral(f1, 0, 4);
+t1_16 = trapez_compus(f1, 0, 4, 16);
+t1_32 = trapez_compus(f1, 0, 4, 32);
+fprintf('Integrala 1 (m=16): Eroare = %e\n', t1_16 - exact1);
+fprintf('Integrala 1 (m=32): Eroare = %e\n', t1_32 - exact1);
+
+% A doua integrală
+f2 = @(x) (x.^2) .* sin(x);
+exact2 = integral(f2, 0, pi);
+t2_16 = trapez_compus(f2, 0, pi, 16);
+t2_32 = trapez_compus(f2, 0, pi, 32);
+fprintf('Integrala 2 (m=16): Eroare = %e\n', t2_16 - exact2);
+fprintf('Integrala 2 (m=32): Eroare = %e\n', t2_32 - exact2);

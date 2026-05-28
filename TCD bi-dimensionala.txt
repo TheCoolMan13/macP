@@ -1,0 +1,17 @@
+Definirea matricei TCD C în MATLAB poate fi făcută folosind următorul fragment de cod:
+for i=1:n
+for j=1:n
+C(i,j)=cos((i-1)*(2*j-1)*pi/(2*n));
+end
+end
+C=sqrt(2/n)*C;
+C(1,:)=C(1,:)/sqrt(2);
+
+Ca o alternativă, dacă Signal Processing Toolbox din MATLAB este disponibil, TCD uni-
+dimensională a unui vector x poate fi calculată astfel:
+
+>‌> y=dct(x);
+Pentru a obţine TCD-2D a unei matrici X, folosim ecuaţia (9.10) din curs, adică
+>‌> Y=C*X*C’
+Dacă funcţia dct din MATLAB este disponibilă, comanda
+>‌> Y=dct(dct(X’)’)d

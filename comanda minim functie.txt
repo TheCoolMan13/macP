@@ -1,0 +1,20 @@
+Funcţia predefinită în MATLAB pentru găsirea minimului unei funcţii de o variabilă este
+fminbnd. Aceasta poate fi folosită pentru a găsi minimul funcţiei f(x) = x^6-11*x^3+17*x^2-7*x+1
+
+pe intervalul [0, 1], astfel:
+>‌> f=@(x) x^6-11*x^3+17*x^2-7*x+1;
+>‌> xmin=fminbnd(f,0,1)
+
+Pentru găsirea minimului unei funcţii de mai multe variabile se poate folosi funcţia prede-
+finită fminsearch. Aceasta poate fi folosită pentru a găsi minimul funcţiei f(x, y) = 5x4 +4x^2y − xy^3 + 4y^4 − x, pornind de la vectorul iniţial [1, 1]T
+, astfel:
+
+>‌> f=@(x) 5*x(1)^4+4*x(1)^2*x(2)-x(1)*x(2)^3+4*x(2)^4-x(1);
+>‌> xmin=fminsearch(f,[1;1])
+unde xmin reprezintă vectorul în care se atinge minimul.
+Funcţia f(x, y) = 5x4 + 4x2y − xy3 + 4y4 − x 
+poate fi reprezentată grafic astfel:
+
+>‌> f=@(x,y) 5*x^4+4*x^2*y-x*y^3+4*y^4-x;
+>‌> ezmesh(f, [-1 1])
+>‌> ezsurf(f, [-1 1])

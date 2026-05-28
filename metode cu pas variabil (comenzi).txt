@@ -1,0 +1,40 @@
+Comanda MATLAB ode45 foloseşte perechea încorporată Dormand–Prince împreună cu un
+protocol de control al mărimii pasului, după cum s-a descris în curs. Utilizatorul poate specifica
+toleranţa relativă T dorită. Partea dreaptă a ecuaţiei diferenţiale trebuie specificată ca o funcţie
+MATLAB. De exemplu, comenzile
+
+>‌> opts=odeset(’RelTol’,1e-4,’Refine’,1,’MaxStep’,1);
+>‌> [t,y]=ode45(@(t,y) t*y+t^3,[0 1],1,opts);
+
+vor rezolva problema cu valoare iniţială (7.1) şi toleranţă relativă a erorii T = 0.0001. Dacă
+parametrul RelTol nu este specificat, valoarea implicită 0.001 este folosită. Observăm că funcţia
+f dată comenzii ode45 trebuie să fie o funcţie de două variabile, în acest caz t şi y, chiar dacă
+una dintre ele nu apare în definiţia funcţiei.
+Pentru a vedea comanda ode45 făcând selecţia mărimii pasului, a trebuit să modificăm
+anumite setări prestabilite, folosind comanda odeset. Parametrul Refine măreşte în mod
+normal numărul de valori ale soluţiei peste cele care sunt calculate de către metodă, pentru
+a face un grafic mai frumos, dacă şi atunci când ieşirea este folosită cu acest scop. Valoarea
+prestabilită este 4, care face ca la ieşire să fie oferite de patru ori mai multe puncte decât
+sunt necesare. Parametrul MaxStep pune o limită superioară mărimii pasului h, având valoarea
+implicită egală cu o zecime din lungimea intervalului. Folosirea valorilor prestabilite pentru
+ambii parametri ar însemna o mărime a pasului de h = 0.1, şi după rafinarea cu un factor de
+4, soluţia ar fi prezentată cu o mărime a pasului de 0.025. De fapt, rulând comanda fără o
+variabilă de ieşire specificată, ca în codul
+
+>‌> opts=odeset(’RelTol’,1e-6);
+>‌> ode45(@(t,y) t*y+tˆ3,[0 1],1,opts);
+
+va face ca MATLAB să reprezinte grafic automat soluţia pe o grilă cu mărimea pasului constant
+egală cu 0.025.
+O metodă alternativă de a defini funcţia f care reprezintă partea dreaptă a unei ecuaţii
+diferenţiale este de a crea un fişier de funcţie, de exemplu f.m, şi de a folosi caracterul @ pentru
+a desemna function handle-ul ei:
+
+function y=f(t,y)
+y=t*y+t^3;
+
+Comanda
+>‌> [t,y]=ode45(@f,[0 1],1,opts);
+
+face ca ode45 să funcţioneze ca mai înainte. Această alternativă va fi convenabilă când numărul
+de variabile independente din ecuaţia diferenţială este mai mare.

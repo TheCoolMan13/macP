@@ -1,0 +1,28 @@
+function I = mijloc_compus(f, a, b, m)
+% MIJLOC_COMPUS Aproximează integrala folosind regula mijlocului compusă
+    h = (b - a) / m;
+    % Generăm vectorul cu mijloacele fiecărui subinterval
+    w = (a + h/2) : h : (b - h/2);
+    I = h * sum(f(w));
+end
+
+comenzi:
+
+format long;
+disp('--- Problema 7 ---');
+
+% Prima integrală
+f3 = @(x) x ./ sin(x);
+exact3 = integral(f3, 0, pi/2);
+m1_16 = mijloc_compus(f3, 0, pi/2, 16);
+m1_32 = mijloc_compus(f3, 0, pi/2, 32);
+fprintf('Integrala 1 (m=16): Eroare = %e\n', m1_16 - exact3);
+fprintf('Integrala 1 (m=32): Eroare = %e\n', m1_32 - exact3);
+
+% A doua integrală
+f4 = @(x) (exp(x) - 1) ./ sin(x);
+exact4 = integral(f4, 0, pi/2);
+m2_16 = mijloc_compus(f4, 0, pi/2, 16);
+m2_32 = mijloc_compus(f4, 0, pi/2, 32);
+fprintf('Integrala 2 (m=16): Eroare = %e\n', m2_16 - exact4);
+fprintf('Integrala 2 (m=32): Eroare = %e\n', m2_32 - exact4);

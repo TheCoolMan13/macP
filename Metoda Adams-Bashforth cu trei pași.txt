@@ -1,0 +1,42 @@
+function [t, w] = ab3_method(f, inter, y0, n)
+    h = (inter(2) - inter(1)) / n;
+    t = zeros(n+1, 1);
+    w = zeros(n+1, length(y0));
+    fv = zeros(n+1, length(y0)); 
+    
+    t(1) = inter(1);
+    w(1,:) = y0;
+    fv(1,:) = f(t(1), w(1,:));
+    
+    % Calculăm w_1 și w_2 cu RK4
+    for i = 1:2
+        t(i+1) = t(i) + h;
+        s1 = fv(i,:);
+        s2 = f(t(i) + h/2, w(i,:) + (h/2)*s1);
+        s3 = f(t(i) + h/2, w(i,:) + (h/2)*s2);
+        s4 = f(t(i) + h, w(i,:) + h*s3);
+        w(i+1,:) = w(i,:) + (h/6)*(s1 + 2*s2 + 2*s3 + s4);
+        fv(i+1,:) = f(t(i+1), w(i+1,:));
+    end
+    
+    % Metoda Adams-Bashforth cu 3 pași
+    for i = 3:n
+        t(i+1) = t(i) + h;
+        w(i+1,:) = w(i,:) + (h/12)*(23*fv(i,:) - 16*fv(i-1,:) + 5*fv(i-2,:));
+        fv(i+1,:) = f(t(i+1), w(i+1,:));
+    end
+end
+
+comenzi:
+
+
+inter2 = [0 1]; n2 = 20; % Pentru pasul h = 0.05
+
+[t1, w1] = ab3_method(f1, inter2, y0, n2);
+disp('Ecuația 1 (t, aprox, eroare):'); disp([t1, w1, w1 - sol1(t1)]);
+
+[t2, w2] = ab3_method(f2, inter2, y0, n2);
+disp('Ecuația 2 (t, aprox, eroare):'); disp([t2, w2, w2 - sol2(t2)]);
+
+[t3, w3] = ab3_method(f3, inter2, y0, n2);
+disp('Ecuația 3 (t, aprox, eroare):'); disp([t3, w3, w3 - sol3(t3)]);

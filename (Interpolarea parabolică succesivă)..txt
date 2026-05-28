@@ -1,0 +1,24 @@
+function xmin=spi(f,r,s,t,k)
+x(1)=r;
+x(2)=s;
+x(3)=t;
+fr=f(r);
+fs=f(s);
+ft=f(t);
+for i=4:k+3
+x(i)=(r+s)/2-(fs-fr)*(t-r)*(t-s)/(2*((s-r)*(ft-fs)-(fs-fr)*(t-s)));
+t=s;
+s=r;
+r=x(i);
+ft=fs;
+fs=fr;
+fr=f(r);
+end
+xmin=x(k+3);
+
+
+Minimul funcţiei f(x) = x6 − 11x3 + 17x2 − 7x + 1 pe intervalul [0, 1] se poate determina,
+
+folosind iteraţia parabolică succesivă, astfel:
+>‌> f=@(x) x^6-11*x^3+17*x^2-7*x+1;
+>‌> xmin=spi(f,0,0.7,1,10)

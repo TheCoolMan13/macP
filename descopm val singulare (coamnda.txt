@@ -1,0 +1,3 @@
+Comanda MATLAB pentru descompunerea valorilor singulare este svd, şi
+>‌> [U,S,V]=svd(A)
+va returna toate cele trei matrici ale factorizării.
